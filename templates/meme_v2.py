@@ -380,39 +380,40 @@ def _grad(top=(20, 32, 70), bottom=(8, 12, 30)):
     return img.convert("RGBA")
 
 
-def _card_lines(d, x, y, lines, width):
-    """lines: list of dicts {text, style: title|sub|chip|bullet|bullet_red|small}"""
+def _card_lines(d, x, y, lines, width, k=1.0):
+    """lines: list of dicts {text, style: title|sub|chips|head|bullet|bullet_red|small}; k = skala czcionek (domyślnie 1.0)"""
+    S = lambda v: int(round(v * k))
     for ln in lines:
         st = ln.get("style", "bullet")
         if st == "title":
-            f = font(44, "Bold"); d.text((x, y), ln["text"], font=f, fill=(20, 24, 40)); y += 58
+            f = font(S(44), "Bold"); d.text((x, y), ln["text"], font=f, fill=(20, 24, 40)); y += S(58)
         elif st == "sub":
-            f = font(26, "Medium"); d.text((x, y), ln["text"], font=f, fill=(110, 118, 140)); y += 40
+            f = font(S(26), "Medium"); d.text((x, y), ln["text"], font=f, fill=(110, 118, 140)); y += S(40)
         elif st == "chips":
             cx = x
             for ch in ln["chips"]:
-                f = font(24, "Medium")
+                f = font(S(24), "Medium")
                 tw = text_w(d, ch["text"], f)
                 fill = GREEN if ch.get("green") else (236, 239, 246)
-                d.rounded_rectangle((cx, y, cx + tw + 36, y + 46), radius=12, fill=fill)
-                d.text((cx + 18, y + 9), ch["text"], font=f, fill=(20, 24, 40))
-                cx += tw + 36 + 14
-            y += 66
+                d.rounded_rectangle((cx, y, cx + tw + S(36), y + S(46)), radius=12, fill=fill)
+                d.text((cx + S(18), y + S(9)), ch["text"], font=f, fill=(20, 24, 40))
+                cx += tw + S(36) + 14
+            y += S(66)
         elif st == "head":
-            f = font(30, "Bold"); d.text((x, y), ln["text"], font=f, fill=(20, 24, 40)); y += 46
+            f = font(S(30), "Bold"); d.text((x, y), ln["text"], font=f, fill=(20, 24, 40)); y += S(46)
         elif st in ("bullet", "bullet_red"):
-            f = font(27, "Regular")
-            txt = "•  " + ln["text"]
+            f = font(S(27), "Regular")
+            txt = ("•  " if ln.get("dot", True) else "") + ln["text"]
             lines2 = wrap(d, txt, f, width - 20)
             y0 = y
             for l2 in lines2:
-                d.text((x, y), l2, font=f, fill=(30, 34, 50)); y += 38
+                d.text((x, y), l2, font=f, fill=(30, 34, 50)); y += S(38)
             if st == "bullet_red":
                 tw = max(text_w(d, l2, f) for l2 in lines2)
                 d.ellipse((x - 14, y0 - 10, x + min(tw, width - 20) + 14, y + 4), outline=(228, 48, 48), width=5)
-            y += 4
+            y += S(4) + ln.get("gap", 0)
         elif st == "small":
-            f = font(22, "Regular"); d.text((x, y), ln["text"], font=f, fill=(140, 146, 165)); y += 32
+            f = font(S(22), "Regular"); d.text((x, y), ln["text"], font=f, fill=(140, 146, 165)); y += S(32)
     return y
 
 
@@ -434,17 +435,19 @@ def render_ui(o):
         cx = card.get("x", 70)
         pad = 40
         # zmierz wysokość
-        tmp = Image.new("RGBA", (cw, 1200)); td = ImageDraw.Draw(tmp)
-        ch = _card_lines(td, pad, pad, card["lines"], cw - 2 * pad) + pad
+        k = card.get("scale", 1.0)
+        nx = 95 if card.get("notification") else 0
+        tmp = Image.new("RGBA", (cw, 1600)); td = ImageDraw.Draw(tmp)
+        ch = _card_lines(td, pad + nx, pad, card["lines"], cw - 2 * pad - nx, k) + pad
         box = Image.new("RGBA", (cw, ch), (250, 250, 252, 255))
         bd = ImageDraw.Draw(box)
         if card.get("notification"):
             # awatar z literą po lewej
             bd.ellipse((pad, pad, pad + 70, pad + 70), fill=GREEN)
             bd.text((pad + 22, pad + 14), card["notification"], font=font(36, "Bold"), fill=(20, 24, 40))
-            _card_lines(bd, pad + 95, pad + 2, card["lines"], cw - 2 * pad - 95)
+            _card_lines(bd, pad + 95, pad, card["lines"], cw - 2 * pad - 95, k)
         else:
-            _card_lines(bd, pad, pad, card["lines"], cw - 2 * pad)
+            _card_lines(bd, pad, pad, card["lines"], cw - 2 * pad, k)
         mask = Image.new("L", box.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, cw - 1, ch - 1), radius=28, fill=255)
         sh = Image.new("RGBA", img.size, (0, 0, 0, 0))

@@ -1,0 +1,39 @@
+{
+ "mode": "ui",
+ "caption": "Kiedy na rozmowie pytają o Twoją największą wadę",
+ "card": {
+  "width": 960,
+  "x": 60,
+  "lines": [
+   {
+    "text": "Rozmowa rekrutacyjna · etap 2",
+    "style": "small"
+   },
+   {
+    "text": "Rekruterka: Pana największa wada?",
+    "style": "bullet",
+    "dot": false,
+    "gap": 8
+   },
+   {
+    "text": "Ja: Chyba za bardzo crunchuję.",
+    "style": "bullet",
+    "dot": false,
+    "gap": 8
+   },
+   {
+    "text": "Rekruterka: Kiedy może Pan zacząć?",
+    "style": "bullet_red",
+    "dot": false,
+    "gap": 8
+   }
+  ],
+  "scale": 1.6
+ },
+ "mascot": {
+  "image": "../../assets/sad_employee.png",
+  "height": 560,
+  "x": 0.8,
+  "bottom": 60
+ }
+}

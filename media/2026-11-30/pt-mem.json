@@ -1,0 +1,32 @@
+{
+ "mode": "ui",
+ "caption": "Kiedy w CV wpisałeś „angielski: biegły”, a rekruterka odpisuje:",
+ "card": {
+  "width": 960,
+  "x": 60,
+  "notification": "R",
+  "lines": [
+   {
+    "text": "Rekruterka",
+    "style": "head"
+   },
+   {
+    "text": "Hi! Let's continue in English, okay?",
+    "style": "bullet_red",
+    "dot": false,
+    "gap": 8
+   },
+   {
+    "text": "teraz · wiadomość",
+    "style": "small"
+   }
+  ],
+  "scale": 1.55
+ },
+ "mascot": {
+  "image": "../../assets/programista_poza_mocy.png",
+  "height": 620,
+  "x": 0.76,
+  "bottom": 60
+ }
+}
