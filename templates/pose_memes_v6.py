@@ -19,6 +19,50 @@ from meme_v4 import pop, mono, tw, wrap, fit, vgrad
 W, H = 1080, 1350
 
 
+def cut_light_bg(path):
+    """Wycina postać z jasnoszarego tła: usuwa jasne, nienasycone piksele połączone z krawędzią
+    (tło + cień podłogi), potem lekko zjada krawędź, żeby nie zostawała szara obwódka."""
+    import numpy as np
+    from scipy import ndimage
+    im = Image.open(path).convert("RGB"); a = np.asarray(im).astype(int)
+    mx, mn = a.max(2), a.min(2)
+    sat = (mx - mn) / np.maximum(mx, 1)
+    cand = (sat < 0.08) & (mx > 140)
+    lab, n = ndimage.label(cand)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    bg = np.isin(lab, list(border))
+    bg = ndimage.binary_dilation(bg, iterations=2)
+    alpha = Image.fromarray(((~bg) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.0))
+    out = im.convert("RGBA"); out.putalpha(alpha)
+    return out
+
+
+def put_on_surface(fig, orig_path, quad, content, inset=0.0, thr=205):
+    """Nakleja treść na kartkę/ekran tylko tam, gdzie w oryginale była biała powierzchnia
+    – palce i dłonie zostają na wierzchu."""
+    import numpy as np
+    from scipy import ndimage
+    from pose_tools import _coeffs
+    cx = sum(p[0] for p in quad) / 4; cy = sum(p[1] for p in quad) / 4
+    q = [(p[0] + (cx - p[0]) * inset, p[1] + (cy - p[1]) * inset) for p in quad]
+    Wc, Hc = content.size
+    warp = content.transform(fig.size, Image.PERSPECTIVE, _coeffs(q, [(0, 0), (Wc, 0), (Wc, Hc), (0, Hc)]), Image.BICUBIC)
+    a = np.asarray(Image.open(orig_path).convert("RGB")).astype(int)
+    mx, mn = a.max(2), a.min(2)
+    white = (mn > thr) & ((mx - mn) < 30)
+    poly = Image.new("L", fig.size, 0); ImageDraw.Draw(poly).polygon([tuple(p) for p in quad], fill=255)
+    m = white & (np.asarray(poly) > 0)
+    lab, n = ndimage.label(m)
+    if n:
+        sizes = ndimage.sum(m, lab, range(1, n + 1)); m = lab == (int(np.argmax(sizes)) + 1)
+    m = ndimage.binary_fill_holes(m) & ~ndimage.binary_dilation(~white & (np.asarray(poly) > 0) & ~ndimage.binary_fill_holes(m) , iterations=0) if False else m
+    mask = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8))
+    wa = np.asarray(warp.split()[3]).astype(float) * (np.asarray(mask).astype(float) / 255)
+    warp.putalpha(Image.fromarray(wa.astype("uint8")))
+    out = fig.copy(); out.alpha_composite(warp)
+    return out
+
+
 def caption(img, text, color, y=60, start=64, mw=960, x=None, align="center"):
     d = ImageDraw.Draw(img)
     s = text.upper()
@@ -53,13 +97,13 @@ def bubble(img, x, y, w, who, text, bg, fg, tail="left", size=36, hl=None):
 
 # ------------------------------------------------------------------ PON: koral → śliwka, ukośne pasy, czat
 def pon(src, out):
-    img = vgrad(W, H, (255, 138, 101), (92, 36, 84))
+    img = vgrad(W, H, (255, 240, 226), (255, 205, 190))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     for i in range(-H, W + H, 90):
-        ld.polygon([(i, 0), (i + 40, 0), (i + 40 - H, H), (i - H, H)], fill=(255, 255, 255, 18))
+        ld.polygon([(i, 0), (i + 40, 0), (i + 40 - H, H), (i - H, H)], fill=(240, 110, 80, 26))
     img = Image.alpha_composite(img, lay)
-    capy = caption(img, "Kiedy na rozmowie pytają o Twoją największą wadę", (255, 255, 255), start=66)
-    fig = cutout(src)
+    capy = caption(img, "Kiedy na rozmowie pytają o Twoją największą wadę", (92, 36, 84), start=66)
+    fig = cut_light_bg(src)
     img = place(img, fig, 820, 770, 30)
     y = capy + 40
     y = bubble(img, 40, y, 560, "REKRUTERKA", "Jaka jest Pana największa wada?", (255, 255, 255, 255), (40, 24, 52), "left", 36, (226, 80, 60)) + 50
@@ -74,16 +118,16 @@ def pon(src, out):
 
 # ------------------------------------------------------------------ CZW: blueprint
 def czw(src, out):
-    img = vgrad(W, H, (22, 86, 168), (12, 46, 108))
+    img = vgrad(W, H, (236, 244, 255), (206, 224, 252))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
     for x in range(0, W, 30):
-        ld.line((x, 0, x, H), fill=(255, 255, 255, 40 if x % 150 == 0 else 14), width=2 if x % 150 == 0 else 1)
+        ld.line((x, 0, x, H), fill=(30, 90, 180, 60 if x % 150 == 0 else 24), width=2 if x % 150 == 0 else 1)
     for y in range(0, H, 30):
-        ld.line((0, y, W, y), fill=(255, 255, 255, 40 if y % 150 == 0 else 14), width=2 if y % 150 == 0 else 1)
+        ld.line((0, y, W, y), fill=(30, 90, 180, 60 if y % 150 == 0 else 24), width=2 if y % 150 == 0 else 1)
     img = Image.alpha_composite(img, lay)
     d = ImageDraw.Draw(img)
-    d.text((40, 32), "// OFERTA_PRACY.uasset", font=mono(26, True), fill=(140, 200, 255))
-    capy = caption(img, "Kiedy oferta na Unity Developera wymaga 3 lat w Unrealu", (255, 255, 255), y=86, start=60)
+    d.text((40, 32), "// OFERTA_PRACY.uasset", font=mono(26, True), fill=(30, 90, 180))
+    capy = caption(img, "Kiedy oferta na Unity Developera wymaga 3 lat w Unrealu", (12, 46, 108), y=86, start=60)
     q = quad_of(src)
     # treść kartki
     xs = [p[0] for p in q]; ys = [p[1] for p in q]
@@ -91,17 +135,19 @@ def czw(src, out):
     sw = 600; sh = int(sw * ph / max(pw, 1))
     pap = Image.new("RGBA", (sw, sh), (255, 255, 255, 255)); pd = ImageDraw.Draw(pap)
     k = sw / 600
-    y = int(28 * k)
-    pd.text((int(30 * k), y), "Unity", font=pop(int(84 * k), "Bold"), fill=(20, 30, 60)); y += int(96 * k)
-    pd.text((int(30 * k), y), "Developer", font=pop(int(68 * k), "Bold"), fill=(20, 30, 60)); y += int(110 * k)
-    pd.text((int(30 * k), y), "WYMAGANIA:", font=mono(int(40 * k), True), fill=(90, 100, 130)); y += int(70 * k)
+    L = int(70 * k)  # lewy margines – lewa dłoń zasłania brzeg kartki
+    y = int(40 * k)
+    pd.text((L, y), "Unity", font=pop(int(80 * k), "Bold"), fill=(20, 30, 60)); y += int(92 * k)
+    pd.text((L, y), "Developer", font=pop(int(60 * k), "Bold"), fill=(20, 30, 60)); y += int(100 * k)
+    pd.text((L, y), "WYMAGANIA:", font=mono(int(36 * k), True), fill=(90, 100, 130)); y += int(66 * k)
+    y0 = y
     for ln in ["3 lata", "w Unreal", "Engine 5"]:
-        pd.text((int(30 * k), y), ln, font=pop(int(70 * k), "Bold"), fill=(200, 30, 30)); y += int(80 * k)
-    pd.ellipse((int(6 * k), y - int(262 * k), sw - int(20 * k), y + int(16 * k)), outline=(228, 48, 48), width=max(5, int(8 * k)))
-    fig = put_on_card(cutout(src), q, pap, inset=0.03)
+        pd.text((L + int(60 * k), y), ln, font=pop(int(58 * k), "Bold"), fill=(200, 30, 30)); y += int(74 * k)
+    pd.ellipse((L + int(30 * k), y0 - int(18 * k), sw - int(30 * k), y + int(14 * k)), outline=(228, 48, 48), width=max(5, int(8 * k)))
+    fig = put_on_surface(cut_light_bg(src), src, q, pap, inset=0.0)
     img = place(img, fig, 980, 560, 40)
     pill(img, (40, capy + 40), "Silnik: ¯\\_(ツ)_/¯", (255, 196, 61), (12, 46, 108), 28, 5) if False else pill(img, (36, capy + 40), "Unity ≠ Unreal", (255, 196, 61), (12, 46, 108), 30, 5)
-    footer(img, (255, 255, 255), (12, 46, 108))
+    footer(img, (12, 46, 108), (255, 255, 255))
     img.convert("RGB").save(out)
 
 
@@ -136,8 +182,8 @@ def pt(src, out):
     d.ellipse((int(10 * k), yb - int(14 * k), sw - int(24 * k), yb + bh + int(14 * k)), outline=(228, 48, 48), width=max(4, int(6 * k)))
     d.text((int(30 * k), yb + bh + int(30 * k)), "pisze…", font=pop(int(30 * k), "Medium"), fill=(140, 146, 165))
     cut = src.replace('.png', '_cut.png')  # gotowy wycinek (tło + cień podłogi usunięte), jeśli istnieje
-    base = Image.open(cut).convert('RGBA') if os.path.exists(cut) else cutout(src)
-    fig = put_on_card(base, q, scr, inset=0.04)
+    base = cut_light_bg(src)
+    fig = put_on_surface(base, src, q, scr, inset=0.0)
     img = place(img, fig, 900, 560, 40)
     pill(img, (40, capy + 60), "CV: angielski – biegły", (14, 70, 50), (210, 250, 228), 28, -5)
     pill(img, (720, capy + 150), "Google Translate?", (255, 255, 255), (14, 70, 50), 26, 6)
