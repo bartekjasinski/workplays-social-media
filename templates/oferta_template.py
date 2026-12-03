@@ -180,7 +180,7 @@ def render_a(o):
     M = 80
     paste_logo(img, M, 72, 70)
     # etykieta
-    skew_label(img, M, 215, "OFERTA TYGODNIA", font(34, "ExtraBold"), angle=-4)
+    skew_label(img, M, 215, o.get("badge", "OFERTA TYGODNIA"), font(34, "ExtraBold"), angle=-4)
 
     # tytuł
     y = 340
@@ -288,7 +288,7 @@ def render_b(o, _card_h=None):
 
     px = cx0 + 60
     # etykieta
-    pill(d, px, cy0 + 48, "OFERTA TYGODNIA", font(26, "ExtraBold"), fill=AMBER, fg=NAVY, pad_x=28, pad_y=12)
+    pill(d, px, cy0 + 48, o.get("badge", "OFERTA TYGODNIA"), font(26, "ExtraBold"), fill=AMBER, fg=NAVY, pad_x=28, pad_y=12)
     # numer tygodnia / data po prawej
     wk = o.get("week_label", "")
     if wk:
@@ -327,7 +327,7 @@ def render_b(o, _card_h=None):
 
     salf = fit_line(d, o["salary"], cx1 - px - 50, 84, 52, "ExtraBold")
     d.text((px, y), o["salary"], font=salf, fill=GREEN)
-    y += salf.size + 2
+    y += salf.size + 18  # odstęp na litery z ogonkami (y, g, j)
     d.text((px, y), o.get("salary_note", "miesięcznie") + "  ·  " + o["location"], font=font(28, "Medium"), fill=MUTED)
     y += 64
     cf = font(24, "Medium")
@@ -372,7 +372,7 @@ def render_c(o):
     d = ImageDraw.Draw(img)
     M = 80
     paste_logo(img, M, 72, 70)
-    pill(d, M, 196, "OFERTA TYGODNIA", font(28, "ExtraBold"), fill=GREEN, fg=NAVY, pad_x=28, pad_y=12)
+    pill(d, M, 196, o.get("badge", "OFERTA TYGODNIA"), font(28, "ExtraBold"), fill=GREEN, fg=NAVY, pad_x=28, pad_y=12)
 
     y = 300
     tf = fit_font(d, o["title"], W - 2 * M, 118, 56, "ExtraBold")
