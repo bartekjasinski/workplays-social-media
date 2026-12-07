@@ -54,6 +54,29 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
 10. **Kontrola**: obejrzyj każdy mem w całości ORAZ w zbliżeniu (crop) na zaznaczenia, naklejki i tekst na rekwizycie.
     Nic uciętego, nic poza kształtem, tekst czytelny, brak „tofu” (emoji nie renderują się w Poppins, nie wstawiaj ich do grafik).
 
+## NOWOŚĆ do testu od 14.12.2026: pełny gradient + postać wycięta przez ElevenLabs (prośba Bartka 7.12)
+
+Bartek: tło ma być pełne i spójne, bez szarej plamy i bez widocznego „brzydkiego wycięcia”.
+Wzorzec: `templates/pose_memes_v10_test.py`, przykład `media/2026-12-07/test-v10-pon-mem.png` (pokazany Bartkowi 7.12; użyć, jeśli zaakceptuje).
+1. Po wybraniu pozy: `creative_add_flow_asset_node` (generation_id wybranej pozy) → `creative_generate_image`
+   model `birefnet-v2-bg-removal`, generations_count 1 (ok. 30 kredytów) → PNG z prawdziwą przezroczystością,
+   zapis jako `assets/generated/RRRR-MM-DD/<poza>_alpha.png`.
+2. Tło = pełny gradient na całą grafikę (trzy kolory po przekątnej) + wzór + miękka jasna poświata za postacią.
+   Postać wklejana z alfą (bez `photo()` i bez szarego prostokąta), pod stopami miękki cień.
+3. Treść na rekwizyt nadal przez `quad_of(oryginał)` + `put_on_surface(alpha_png, oryginał, ...)`.
+4. Kontrola krawędzi w zbliżeniu (włosy, dłonie, rekwizyt): bez szarej obwódki.
+
+## Filmiki (zasady Bartka 7.12.2026)
+
+- Lektor: głos `SMZslKbe6NxyXm4cV782`, eleven_v3, 4 take'i, obniżenie o 2 półtony jak w umiejętności
+  workplays-tiktok-mascot-video. Wzorcowy, zatwierdzony take: `media/2026-12-07/filmik/lektor_take1.mp3`
+  (tempo i energia „take 1” = domyślne; tagi [excited] na start, [short pause] między blokami, [warmly] przy CTA).
+- Każdy odcinek ma WYRAŹNIE INNY wygląd planszy niż poprzednie: inna paleta tła i akcentu, inna metafora/struktura scen.
+  Dotychczas: 28.10 / 25.11 / 2.12 – granat + zieleń, osobna scena na każdy punkt (`render_portfolio.py`, `render_zmiana.py`);
+  9.12 – śliwka + bursztyn, okno wideorozmowy, transkrypt 3 dymków + stoper (`render_osobie.py`).
+  Następny: np. jasne tło / terminal / karta questu RPG / tablica kanban – byle nie powtórzyć.
+- Maskotka OmniHuman: crop 960:820 (dłonie pojawiają się niżej), sprawdzić kafelki dołu kadru.
+
 ## Oferta i pytanie
 
 - Oferta: wariant „karta-bilet” z `oferta_template.py`, dane tylko z JSON-LD strony oferty (bez zmyślania). Bartek zaakceptował 7.12.
