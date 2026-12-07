@@ -54,10 +54,10 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
 10. **Kontrola**: obejrzyj każdy mem w całości ORAZ w zbliżeniu (crop) na zaznaczenia, naklejki i tekst na rekwizycie.
     Nic uciętego, nic poza kształtem, tekst czytelny, brak „tofu” (emoji nie renderują się w Poppins, nie wstawiaj ich do grafik).
 
-## NOWOŚĆ do testu od 14.12.2026: pełny gradient + postać wycięta przez ElevenLabs (prośba Bartka 7.12)
+## OBOWIĄZUJE od 14.12.2026: pełny gradient + postać wycięta przez ElevenLabs (Bartek 7.12: „ta grafika jest teraz petarda!”)
 
 Bartek: tło ma być pełne i spójne, bez szarej plamy i bez widocznego „brzydkiego wycięcia”.
-Wzorzec: `templates/pose_memes_v10_test.py`, przykład `media/2026-12-07/test-v10-pon-mem.png` (pokazany Bartkowi 7.12; użyć, jeśli zaakceptuje).
+Wzorzec: `templates/pose_memes_v10_test.py`, zatwierdzony przykład `media/2026-12-07/test-v10-pon-mem.png`. Ten sposób zastępuje wtapianie postaci na szarym tle z v9 (`photo()`), resztę zasad v9 (różne układy, palety, zaznaczenia) stosuj dalej.
 1. Po wybraniu pozy: `creative_add_flow_asset_node` (generation_id wybranej pozy) → `creative_generate_image`
    model `birefnet-v2-bg-removal`, generations_count 1 (ok. 30 kredytów) → PNG z prawdziwą przezroczystością,
    zapis jako `assets/generated/RRRR-MM-DD/<poza>_alpha.png`.
