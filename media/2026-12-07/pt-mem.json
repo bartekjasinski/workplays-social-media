@@ -1,0 +1,10 @@
+{"mode": "ui",
+ "caption": "Kiedy po 37 aplikacjach klikasz link do portfolio w swoim CV",
+ "card": {"width": 960, "x": 60, "scale": 1.45,
+  "lines": [
+   {"text": "https://moje-portfolio.github.io", "style": "small"},
+   {"text": "404", "style": "title"},
+   {"text": "Ups! Ta strona nie istnieje.", "style": "bullet", "dot": false, "gap": 4},
+   {"text": "Link wysłany do 37 studiów", "style": "bullet_red", "dot": false}
+  ]},
+ "mascot": {"image": "../../assets/npc_weronika.png", "height": 600, "x": 0.78, "bottom": 70}}

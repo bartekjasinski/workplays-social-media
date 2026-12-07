@@ -1,0 +1,10 @@
+{"mode": "ui",
+ "caption": "Kiedy załączasz CV, a formularz każe przepisać je ręcznie",
+ "card": {"width": 960, "x": 60, "scale": 1.45,
+  "lines": [
+   {"text": "Aplikuj · krok 3 z 9", "style": "small"},
+   {"text": "CV załączone (PDF) – gotowe", "style": "head"},
+   {"text": "Doświadczenie zawodowe: uzupełnij wszystkie pola", "style": "bullet", "dot": false, "gap": 4},
+   {"text": "Wpisz ręcznie wszystko, co jest w Twoim CV", "style": "bullet_red", "dot": false, "gap": 4}
+  ]},
+ "mascot": {"image": "../../assets/programista_poza_mocy2b.png", "height": 680, "x": 0.76, "bottom": 70}}

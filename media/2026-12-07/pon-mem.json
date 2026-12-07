@@ -1,0 +1,10 @@
+{"mode": "ui",
+ "caption": "Kiedy rekruter pisze, że Twój profil pasuje idealnie",
+ "card": {"width": 960, "x": 60, "scale": 1.45, "notification": "R",
+  "lines": [
+   {"text": "Rekruter · wiadomość prywatna", "style": "small"},
+   {"text": "Cześć! Twój profil pasuje do naszej oferty w 98%!", "style": "bullet", "dot": false, "gap": 6},
+   {"text": "Oferta: Senior Java Developer (bank)", "style": "bullet_red", "dot": false, "gap": 10},
+   {"text": "Twój profil: Unity, C#, 3 gry na itch.io", "style": "small"}
+  ]},
+ "mascot": {"image": "../../assets/npc1.png", "height": 600, "x": 0.76, "bottom": 70}}
