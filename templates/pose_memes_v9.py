@@ -32,6 +32,18 @@ def mask_layer(color, fn, pattern=None):
     return lay
 
 
+def marker_underline(d, x0, x1, y, color, width=7, seed=3):
+    """Odręczne podkreślenie markerem (lekko falujące, dwa pociągnięcia) zamiast elipsy."""
+    rnd = random.Random(seed)
+    for k in range(2):
+        pts = []
+        n = 14
+        for i in range(n + 1):
+            x = x0 + (x1 - x0) * i / n
+            pts.append((x, y + k * 9 + math.sin(i * 0.9 + k) * 2.5 + rnd.uniform(-1.2, 1.2)))
+        d.line(pts, fill=color, width=width - 2 * k, joint="curve")
+
+
 def smooth(t):
     t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 
@@ -79,8 +91,8 @@ def pon(src, out):
     d.text((24, 92), "Senior Java", font=pop(58, "Bold"), fill=(20, 20, 40))
     d.text((24, 160), "Developer", font=pop(58, "Bold"), fill=(20, 20, 40))
     d.text((24, 248), "system bankowy", font=pop(40, "Medium"), fill=(90, 90, 120))
-    d.text((24, 300), "COBOL mile widziany", font=pop(40, "Bold"), fill=(210, 40, 40))
-    d.ellipse((6, 284, sw - 20, 366), outline=(228, 48, 48), width=7)
+    d.text((24, 296), "COBOL mile widziany", font=pop(40, "Bold"), fill=(210, 40, 40))
+    marker_underline(d, 20, 24 + tw(d, "COBOL mile widziany", pop(40, "Bold")) + 6, 362, (228, 48, 48), 7)
     from pose_memes_v6 import put_on_surface as pos
     fig = pos(Image.open(src).convert("RGBA"), src, q, scr, inset=0.0)
     img.alpha_composite(photo(fig, src, 900, 390, 1090))
@@ -100,13 +112,15 @@ def pon(src, out):
     d.rounded_rectangle((bx[0] + 30, y, bx[2] - 30, y + 64), radius=16, fill=(246, 244, 252))
     d.text((bx[0] + 50, y + 14), "Twój stack: Unity · C# · 3 gry", font=pop(26, "SemiBold"), fill=(90, 70, 160))
     # naklejka 98%
-    st = Image.new("RGBA", (230, 230), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
-    sd.ellipse((0, 0, 229, 229), fill=(112, 238, 142))
-    sd.ellipse((14, 14, 215, 215), outline=(20, 70, 40), width=4)
-    f = pop(76, "Bold"); sd.text(((230 - tw(sd, "98%", f)) // 2, 52), "98%", font=f, fill=(14, 50, 30))
-    f2 = pop(24, "Bold"); sd.text(((230 - tw(sd, "DOPASOWANIA", f2)) // 2, 146), "DOPASOWANIA", font=f2, fill=(14, 50, 30))
+    S = 250
+    st = Image.new("RGBA", (S, S), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    sd.ellipse((0, 0, S - 1, S - 1), fill=(112, 238, 142))
+    sd.ellipse((14, 14, S - 15, S - 15), outline=(20, 70, 40), width=4)
+    f = pop(80, "Bold"); sd.text(((S - tw(sd, "98%", f)) // 2, 50), "98%", font=f, fill=(14, 50, 30))
+    f2 = pop(22, "Bold")
+    sd.text(((S - tw(sd, "DOPASOWANIA", f2)) // 2, 152), "DOPASOWANIA", font=f2, fill=(14, 50, 30))
     st = st.rotate(14, expand=True, resample=Image.BICUBIC)
-    img.alpha_composite(st, (770, 470))
+    img.alpha_composite(st, (760, 460))
     # podpis na dole
     text_block(img, "Kiedy rekruter pisze, że Twój profil pasuje idealnie", 60, 1140, 960, (255, 255, 255), 60, lines=2, align="center")
     logo_corner(img, 60, 1296, (40, 20, 90))
