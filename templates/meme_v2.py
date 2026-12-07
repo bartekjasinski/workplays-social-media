@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""WorkPlays – szablon memów v2 (1080x1350, 4:5). Bardziej „memowy” niż v1:
+"""!!! PRZESTARZAŁE – NIE UŻYWAĆ DO MEMÓW (decyzja Bartka 7.12.2026). Obowiązuje STYL_GRAFIK.md i templates/pose_memes_v9.py. !!!
+
+WorkPlays – szablon memów v2 (1080x1350, 4:5). Bardziej „memowy” niż v1:
 caption bezpośrednio na obrazku (gruby biały Poppins z czarnym obrysem),
 scena na całą szerokość, dyskretne logo + hashtag w stopce.
 
