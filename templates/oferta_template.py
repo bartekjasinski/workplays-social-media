@@ -300,7 +300,7 @@ def render_b(o, _card_h=None):
     for ln in wrap(d, o["title"], tf, cx1 - px - 50):
         d.text((px, y), ln, font=tf, fill=WHITE)
         y += tf.size * 1.08
-    y += 8
+    y += 8 + int(tf.size * 0.14)  # zapas na ogonki liter (p, g, y)
     d.text((px, y), o["company"], font=font(42, "SemiBold"), fill=GREEN)
     y += 56
     d.text((px, y), o["level"], font=font(30, "Medium"), fill=MUTED)
