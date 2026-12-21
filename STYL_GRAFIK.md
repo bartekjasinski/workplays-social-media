@@ -80,7 +80,7 @@ Wzorzec: `templates/pose_memes_v10_test.py`, zatwierdzony przykład `media/2026-
 ## Oferta i pytanie
 
 - Oferta: wariant „karta-bilet” z `oferta_template.py`, dane tylko z JSON-LD strony oferty (bez zmyślania). Bartek zaakceptował 7.12.
-- Pytanie: plansza bez maskotki (`plansza_template.py`), za każdym razem inne tło/akcent (7.12: bordo [58,22,38] + łosoś [255,154,120]).
+- Pytanie: plansza bez maskotki (`plansza_template.py`), za każdym razem inne tło/akcent (7.12: bordo [58,22,38] + łosoś [255,154,120]; 14.12: butelkowa zieleń + róż; 17.12: granat + żółty; 24.12: ciemny morski [14,58,66] + brzoskwinia [255,190,140]).
 
 ## Kolory i palety
 
