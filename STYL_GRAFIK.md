@@ -19,6 +19,10 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
 
 1. **Temat**: tylko szukanie pracy w gamedevie/IT (wymagania, widełki, CV, portfolio, ghosting, rozmowy, junior,
    rekruterzy, formularze). Krótka, absurdalna obserwacja; bez tłumaczenia puenty.
+   **Ton (uwaga Bartka 22.12.2026):** śmiejemy się z absurdów rekrutacji, nie z ludzi, którzy nie mogą znaleźć pracy.
+   Unikaj żartów, po których komuś bez pracy może zrobić się przykro (np. „kiedy znajdziesz prawdziwą pracę”).
+   W święta i okazjonalnie: ciepły humor z życia gamedevu (gry pod choinką, gamedevowe myślenie przy stole),
+   nie ból szukania pracy.
 2. **Nowa poza maskotki z ElevenLabs** dla KAŻDEGO mema (Bartek na to pozwolił i tego chce):
    - konektor `MCP_server_ElevenLabs`: `creative_create_flow` → `creative_attach_reference_file`
      (oryginał z `assets/` przez `https://raw.githubusercontent.com/bartekjasinski/workplays-social-media/main/assets/<plik>.png`)
