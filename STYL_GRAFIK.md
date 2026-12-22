@@ -39,9 +39,10 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
      (np. `czw-clipboard-1` z 7.12 odrzucony, bo miał płaski komiksowy kontur zamiast stylu 3D z oryginału).
 3. **Rekwizyt niesie żart** i jest za każdym razem inny. Już użyte (nie powtarzać): telefon (11-23, 11-30), zwój wymagań,
    miecz + CV, kubek kawy, kartka, laptop, clipboard z formularzem, złota rama obrazu,
-   tabliczka na kiju + czapka Mikołaja, prezent z dużą etykietą, brzydki sweter świąteczny (21.12, `pose_memes_v11.py`).
+   tabliczka na kiju + czapka Mikołaja, prezent z dużą etykietą, brzydki sweter świąteczny (21.12, `pose_memes_v11.py`,
+   odrzucone przez Bartka jako za ostre), pudełko z grą, konsola przenośna, tablet graficzny + choinka (22.12, `pose_memes_v12.py`).
    Postacie użyte w danym tygodniu też rotuj (7.12: programista_poza_mocy, programista_customizator, programista_lotrzyk;
-   30.11: npc1, programista_mysliciel, npc_weronika; 21.12: sad_employee, programista_100, boss_smirk).
+   30.11: npc1, programista_mysliciel, npc_weronika; 21.12: npc1, npc_weronika, boss_thinking).
 4. **Treść na rekwizycie** (ekran, kartka, rama) dokłada skrypt: `quad_of()` znajduje białą powierzchnię,
    `put_on_surface()` nakleja treść z perspektywą (dłonie zostają na wierzchu). Generator nie pisze tekstu.
 5. **Postać bez wycinania**: zostaje na swoim jasnoszarym tle i jest wtapiana miękką maską (`photo()` z `pose_memes_v7.py`).
