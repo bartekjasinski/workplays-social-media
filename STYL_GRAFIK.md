@@ -34,9 +34,10 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
    - **sprawdź** zgodność z oryginałem: twarz, włosy, ubranie, proporcje chibi i styl rysunku
      (np. `czw-clipboard-1` z 7.12 odrzucony, bo miał płaski komiksowy kontur zamiast stylu 3D z oryginału).
 3. **Rekwizyt niesie żart** i jest za każdym razem inny. Już użyte (nie powtarzać): telefon (11-23, 11-30), zwój wymagań,
-   miecz + CV, kubek kawy, kartka, laptop, clipboard z formularzem, złota rama obrazu.
+   miecz + CV, kubek kawy, kartka, laptop, clipboard z formularzem, złota rama obrazu,
+   tabliczka na kiju + czapka Mikołaja, prezent z dużą etykietą, brzydki sweter świąteczny (21.12, `pose_memes_v11.py`).
    Postacie użyte w danym tygodniu też rotuj (7.12: programista_poza_mocy, programista_customizator, programista_lotrzyk;
-   30.11: npc1, programista_mysliciel, npc_weronika).
+   30.11: npc1, programista_mysliciel, npc_weronika; 21.12: sad_employee, programista_100, boss_smirk).
 4. **Treść na rekwizycie** (ekran, kartka, rama) dokłada skrypt: `quad_of()` znajduje białą powierzchnię,
    `put_on_surface()` nakleja treść z perspektywą (dłonie zostają na wierzchu). Generator nie pisze tekstu.
 5. **Postać bez wycinania**: zostaje na swoim jasnoszarym tle i jest wtapiana miękką maską (`photo()` z `pose_memes_v7.py`).
@@ -45,7 +46,9 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
    - pon: postać po lewej, wiadomość od rekrutera po prawej, naklejka „98%”, podpis NA DOLE, lila + kropki;
    - czw: podpis wyrównany do lewej, pionowy pasek 9 kroków formularza po prawej, musztarda + linie zeszytu;
    - pt: „galeria”: lampa, snop światła na postać, morska ściana w pasy, muzealna tabliczka z opisem „dzieła”.
-   Wcześniej (30.11, v8): koral u góry + dymki rozmowy; niebieski blueprint; zielony z dymkami. Nie powtarzaj tych układów.
+   Wcześniej (30.11, v8): koral u góry + dymki rozmowy; niebieski blueprint; zielony z dymkami.
+   21.12 (v11, święta): lodowy błękit + śnieg, karta „Lista Mikołaja” z przekreśleniem; żurawina + złote konfetti, „lupa”
+   (karta z powiększeniem etykiety); piernik/karmel + krzyżyki swetra, dymek „Ciocia” u góry, strzałka. Nie powtarzaj tych układów.
 7. **Zaznaczenia** (uwaga Bartka 7.12): elipsa NIE zawsze. Używaj jej rzadko i tylko gdy tekst/obiekt w całości
    mieści się w niej z zapasem. Częściej: podkreślenie markerem (`marker_underline()` w v9), strzałka, ramka, przekreślenie.
    Zmieniaj formę między memami.
