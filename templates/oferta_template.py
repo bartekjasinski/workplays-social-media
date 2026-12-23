@@ -2,7 +2,7 @@
 """WorkPlays – szablon grafiki „Oferta tygodnia” (1080x1350, 4:5).
 
 Od 23.12.2026: python3 oferta_template.py --url https://workplays.it/offer/... --out plik.png
-[--styl klawisze|bilet] [--title …] [--lead …] [--niche …] – zapisuje _4x5, _1x1 i _9x16 (kod: templates/oferta/).
+[--styl klawisze|bilet] [--motyw jasny|ciemny] [--data RRRR-MM-DD] [--title …] [--lead …] [--niche …] – zapisuje _4x5, _1x1 i _9x16 (kod: templates/oferta/).
 Stare warianty: b – karta-bilet (do 22.12.2026), a, c – alternatywy.
 
 Użycie:
@@ -456,7 +456,9 @@ def export_formats(img, base):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", help="adres oferty na workplays.it – dane pobierają się same")
-    ap.add_argument("--styl", default="klawisze", choices=["klawisze", "bilet"])
+    ap.add_argument("--styl", choices=["klawisze", "bilet"], help="domyślnie z rotacji")
+    ap.add_argument("--motyw", choices=["jasny", "ciemny"], help="domyślnie z rotacji")
+    ap.add_argument("--data", help="dzień publikacji RRRR-MM-DD (do rotacji), domyślnie dziś")
     ap.add_argument("--title"); ap.add_argument("--lead"); ap.add_argument("--niche")
     ap.add_argument("--variant", choices=list(RENDERERS), help="stare, wycofane oprawy PIL")
     ap.add_argument("--out", default="oferta.png")
@@ -469,6 +471,12 @@ if __name__ == "__main__":
         o = pobierz(a.url); o.update({k: v for k, v in dict(title=a.title, lead=a.lead, niche=a.niche).items() if v})
         if not (o["smin"] and o["smax"]):
             sys.exit("Oferta nie ma widełek w JSON-LD – wybierz inną.")
+        import datetime  # rotacja co tydzień: 4 wersje po kolei, liczone od poniedziałku 28.12.2026
+        rot = [("klawisze", "jasny"), ("bilet", "ciemny"), ("klawisze", "ciemny"), ("bilet", "jasny")]
+        dzien = datetime.date.fromisoformat(a.data) if a.data else datetime.date.today()
+        styl, motyw = rot[(dzien - datetime.date(2026, 12, 28)).days // 7 % 4]
+        a.styl, o["motyw"] = a.styl or styl, a.motyw or motyw
+        print("wersja:", a.styl, o["motyw"])
         base = os.path.splitext(a.out)[0]; importlib.import_module(a.styl).renderuj(o, base)
         print("ok", base + "_{4x5,1x1,9x16}.png"); sys.exit(0)
     if not a.variant:

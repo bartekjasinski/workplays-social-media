@@ -43,7 +43,7 @@ async function klawisze(cfg){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;t.generateMipmaps=true;return t}
  const G=new THREE.Group();S.add(G);const u=1.0;
  for(const k of cfg.keys){const m=new THREE.Mesh(geom(k.w-.05,1.10),new THREE.MeshPhysicalMaterial({map:tex(k),roughness:k.rough||.55,metalness:0,specularIntensity:.45,shadowSide:THREE.DoubleSide}));m.position.set(k.x,k.y||0,k.z);m.castShadow=m.receiveShadow=true;G.add(m)}
- const F=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({color:lin(cfg.floor),roughness:1}));F.rotation.x=-Math.PI/2;F.receiveShadow=true;S.add(F);
+ const F=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshPhysicalMaterial({color:lin(cfg.floor),roughness:1,specularIntensity:0}));F.rotation.x=-Math.PI/2;F.receiveShadow=true;S.add(F);
  // --- kamera: lekko z przodu, długi obiektyw; skalowanie tak, by blok miał zadaną szerokość i środek
  const cam=new THREE.PerspectiveCamera(16,W/H,1,200),el=cfg.el*Math.PI/180;const tgt=new THREE.Vector3(0,.3,0);
  let dist=26;const box=new THREE.Box3().setFromObject(G);
@@ -72,9 +72,13 @@ async function klawisze(cfg){
 """
 
 
-def uklad(o):
+MOTYW = {"jasny": dict(floor="#e9ebe6", ink="#101110", sub="#555b52", logo="logo_wp_on_light.png", key="#fbfbf9", fn="#cfd4cb", fnfg="#101110", ik=1.35, isk=.80),
+         "ciemny": dict(floor="#171917", ink="#f4f5f2", sub="#a6ada3", logo="logo_wp_on_dark.png", key="#fbfbf9", fn="#5a6158", fnfg="#f4f5f2", ik=1.35, isk=.80)}
+
+
+def uklad(o, C):
     """Rozstaw klawiszy: rząd 1 = dolne widełki i myślnik, rząd 2 = górne widełki i waluta, rząd 3 = spacja."""
-    bg, fg = "#fbfbf9", "#101110"
+    bg, fg = C["key"], "#101110"
     gap = .22
     a, b = str(int(o["smin"])), str(int(o["smax"]))
     def rzad(s, z, last, wlast):
@@ -86,8 +90,8 @@ def uklad(o):
     ra, xa = rzad(a, 0, "–", 1); rb, xb = rzad(b, 1, o["cur"], 1)
     total = max(xa + 1, xb + 1.0) + (gap if False else 0)
     total = max(total, xb + 1.1)
-    ra.append(dict(t="–", x=xa + (total - xa) / 2, z=0, w=total - xa, fs=.86, bg="#cfd4cb", fg=fg))
-    rb.append(dict(t=o["cur"], x=xb + (total - xb) / 2, z=1, w=total - xb, fs=.66, bg="#cfd4cb", fg=fg))
+    ra.append(dict(t="–", x=xa + (total - xa) / 2, z=0, w=total - xa, fs=.86, bg=C["fn"], fg=C["fnfg"]))
+    rb.append(dict(t=o["cur"], x=xb + (total - xb) / 2, z=1, w=total - xb, fs=.66, bg=C["fn"], fg=C["fnfg"]))
     sp = [dict(t="Aplikuj na workplays.it", x=total / 2, z=2, w=total, fs=.44, bg="#6ef08a", fg=fg, arrow=1, dx=-.2, rough=.42)]
     ks = ra + rb + sp
     for k in ks: k["x"] -= total / 2; k["z"] = (k["z"] - 1) * 1.15
@@ -95,23 +99,24 @@ def uklad(o):
 
 
 def strona(o, L):
+    C = MOTYW[o.get("motyw", "jasny")]
     e = lambda s: html.escape(str(s))
     tryb = {"Hybrydowa": "hybrydowo", "Zdalna": "zdalnie", "Stacjonarna": "stacjonarnie"}.get(o["mode"], o["mode"])
     fakty = ", ".join(x for x in [o["city"], tryb] if x)
     f2 = ", ".join(x for x in [o["contract"], (o["dimension"] or "").lower() or None] if x)
     f2 = f2[:1].upper() + f2[1:]
-    cfg = dict(H=L["H"], keys=uklad(o), floor=o.get("floor", "#e9ebe6"), el=69, cy=L["cy"], kw=L["kw"], N=int(os.environ.get("N", 220)), key=[-.62, 1, .30], ik=1.35, **{"is": .80})
+    cfg = dict(H=L["H"], keys=uklad(o, C), floor=C["floor"], el=69, cy=L["cy"], kw=L["kw"], N=int(os.environ.get("N", 220)), key=[-.62, 1, .30], ik=C["ik"], **{"is": C["isk"]})
     logo = f'<img class=co src="{o["logo"]}">' if o["logo"] else ""
     return f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:F;src:url(data:font/ttf;base64,{b64(T+'/fonts/FamiljenGrotesk-VF.ttf')});font-weight:400 700}}
-*{{box-sizing:border-box;margin:0;padding:0}} body{{width:1080px;height:{L['H']}px;position:relative;overflow:hidden;font:600 36px/1.2 F;color:#101110;background:#e9ebe6;-webkit-font-smoothing:antialiased}}
+*{{box-sizing:border-box;margin:0;padding:0}} body{{width:1080px;height:{L['H']}px;position:relative;overflow:hidden;font:600 36px/1.2 F;color:{C['ink']};background:{C['floor']};-webkit-font-smoothing:antialiased}}
 #k{{position:absolute;inset:0}} header{{position:absolute;left:60px;right:60px;top:{L['hd']}px;height:58px;display:flex;justify-content:space-between;align-items:center;font-size:36px;letter-spacing:-.01em}} header img{{height:58px}}
 .m{{position:absolute;left:60px;right:60px;top:{L['top']}px}}
 h1{{font-size:{L['title']}px;line-height:.93;font-weight:700;letter-spacing:-.04em;margin-left:-.045em;text-wrap:balance}}
-.r{{display:flex;align-items:center;gap:26px;margin-top:{int(L['title']*.32)}px;font-size:{L['fact']}px;line-height:1.24;letter-spacing:-.01em}} .r b{{font-weight:700}} .r span{{text-wrap:balance;color:#555b52;font-weight:500;display:block}}
+.r{{display:flex;align-items:center;gap:26px;margin-top:{int(L['title']*.32)}px;font-size:{L['fact']}px;line-height:1.24;letter-spacing:-.01em}} .r b{{font-weight:700}} .r span{{text-wrap:balance;color:{C['sub']};font-weight:500;display:block}}
 .co{{width:{L['tile']}px;height:{L['tile']}px;border-radius:{int(L['tile']*.19)}px;background:#fff;object-fit:contain}}
 </style><body><canvas id=k></canvas>
-<header><img src="data:image/png;base64,{b64(T+'/logo_wp_on_light.png')}">Oferta tygodnia</header>
+<header><img src="data:image/png;base64,{b64(T+'/'+C['logo'])}">Oferta tygodnia</header>
 <div class=m><h1>{e(o['title'])}</h1><div class=r>{logo}<div><b>{e(o['company'])}</b>, {e(fakty)}<span>{e(f2)}{', oferta do ' + e(o['until']) if o['until'] else ''}</span></div></div></div>
 <script>{open(HERE+'/three-0.160.0.min.js').read()}</script><script>{JS}
 const h=document.querySelector('h1');document.fonts.ready.then(()=>{{let s={L['title']};const one={L.get('one',0)};if(one){{h.style.whiteSpace='nowrap';while(h.scrollWidth>h.clientWidth+2&&s>one)h.style.fontSize=(s-=1)+'px';if(h.scrollWidth>h.clientWidth+2){{h.style.whiteSpace='';s={L['title']-14};h.style.fontSize=s+'px';document.querySelector('.r').style.marginTop='20px'}}}}while((h.scrollWidth>h.clientWidth+2||h.offsetHeight>s*2)&&s>56)h.style.fontSize=(s-=2)+'px';klawisze({json.dumps(cfg)}).catch(e=>{{document.body.dataset.ok='err '+e}})}});</script>"""

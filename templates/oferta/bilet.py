@@ -22,7 +22,12 @@ FMT = {"_4x5": dict(H=1350, hd=54, top=146, bot=1296, title=114, lead=1, pad=60,
        "_9x16": dict(H=1920, hd=170, top=292, bot=1560, title=126, lead=1, pad=60, tile=140, sal=124, fact=40, gap=1.25)}
 
 
+MOTYW = {"ciemny": dict(bg="#0e0f0e", body="#1b1e1b", ink="#f4f5f2", sub="#a6ada3", lead="#c9cec6", logo="logo_wp_on_dark.png", duo=.55, ram=""),
+         "jasny": dict(bg="#e3e6e0", body="#ffffff", ink="#101110", sub="#6a7067", lead="#434841", logo="logo_wp_on_light.png", duo=1, ram="outline:2.5px solid #dfe2dc;outline-offset:-2.5px")}
+
+
 def strona(o, L):
+    C = MOTYW[o.get("motyw", "ciemny")]
     e = lambda s: html.escape(str(s))
     facts = [("pin", o["city"]), ("laptop", o["mode"] and {"Hybrydowa": "Hybrydowo", "Zdalna": "Zdalnie", "Stacjonarna": "Stacjonarnie"}.get(o["mode"], o["mode"])),
              ("doc", o["contract"]), ("clock", o["dimension"])]
@@ -33,19 +38,19 @@ def strona(o, L):
     return f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:F;src:url(data:font/ttf;base64,{b64(T+'/fonts/FamiljenGrotesk-VF.ttf')});font-weight:400 700}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{width:1080px;height:{L['H']}px;background:#0e0f0e;color:#f4f5f2;font:500 36px/1.25 F;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}}
+body{{width:1080px;height:{L['H']}px;background:{C['bg']};color:{C['ink']};font:500 36px/1.25 F;position:relative;overflow:hidden;-webkit-font-smoothing:antialiased}}
 header{{position:absolute;left:60px;right:60px;top:{L['hd']}px;height:58px;display:flex;justify-content:space-between;align-items:center}}
 header img{{height:58px}} header b{{font-size:36px;font-weight:600;letter-spacing:-.01em}}
 #bg{{position:absolute;inset:0}}
 .t{{position:absolute;left:60px;width:960px;top:{L['top']}px;height:{L['bot']-L['top']}px;display:flex;flex-direction:column}}
 .up{{flex:1;padding:{L['pad']}px {L['pad']}px 0;display:flex;flex-direction:column;justify-content:space-between}}
 .who{{display:flex;align-items:center;gap:28px;font-size:{int(L['tile']*.36)}px;line-height:1.15;font-weight:700;letter-spacing:-.01em}}
-.who span{{display:block;font-weight:500;color:#a6ada3;font-size:.74em;letter-spacing:0;margin-top:4px}}
-.co{{width:{L['tile']}px;height:{L['tile']}px;border-radius:{int(L['tile']*.19)}px;background:#fff;object-fit:contain}}
+.who span{{display:block;font-weight:500;color:{C['sub']};font-size:.74em;letter-spacing:0;margin-top:4px}}
+.co{{width:{L['tile']}px;height:{L['tile']}px;border-radius:{int(L['tile']*.19)}px;background:#fff;object-fit:contain;{C['ram']}}}
 h1{{font-size:{L['title']}px;line-height:.96;font-weight:700;letter-spacing:-.035em;margin-left:-.04em;text-wrap:balance}}
-.lead{{font-size:36px;line-height:1.3;color:#c9cec6;margin-top:{int(30*g)}px;text-wrap:pretty;max-width:800px}}
+.lead{{font-size:36px;line-height:1.3;color:{C['lead']};margin-top:{int(30*g)}px;text-wrap:pretty;max-width:800px}}
 ul{{list-style:none;display:grid;grid-template-columns:auto 1fr;column-gap:72px;row-gap:{int(22*g)}px;font-size:{L['fact']}px;font-weight:600;letter-spacing:-.01em;padding-bottom:{int(L['pad']*.95)}px}}
-li{{display:flex;align-items:center;gap:20px}} li svg{{width:1.25em;height:1.25em;fill:currentColor;flex:none}} .t path.t,li .t{{position:static;fill:#6ef08a;opacity:.55}}
+li{{display:flex;align-items:center;gap:20px}} li svg{{width:1.25em;height:1.25em;fill:currentColor;flex:none}} .t path.t,li .t{{position:static;fill:#6ef08a;opacity:{C['duo']}}}
 .st{{color:#101110;padding:{int(L['pad']*.8)}px {L['pad']}px {int(L['pad']*.92)}px}}
 .sal{{font-size:{L['sal']}px;line-height:1;font-weight:700;letter-spacing:-.028em;white-space:nowrap;margin-left:-.03em}}
 .go{{display:flex;justify-content:space-between;align-items:center;margin-top:{int(30*g)}px;font-size:36px;font-weight:600;line-height:1.2}}
@@ -53,7 +58,7 @@ li{{display:flex;align-items:center;gap:20px}} li svg{{width:1.25em;height:1.25e
 .key svg{{width:38px;height:38px}}
 </style><body>
 <svg id=bg width=1080 height={L['H']}></svg>
-<header><img src="data:image/png;base64,{b64(T+'/logo_wp_on_dark.png')}"><b>Oferta tygodnia</b></header>
+<header><img src="data:image/png;base64,{b64(T+'/'+C['logo'])}"><b>Oferta tygodnia</b></header>
 <div class=t><div class=up>
  <div class=who>{logo}<div>{e(o['company'])}{f"<span>{e(o['niche'])}</span>" if o.get('niche') else ''}</div></div>
  <div><h1>{e(o['title'])}</h1>{f'<p class=lead>{e(o["lead"])}</p>' if L['lead'] and o.get('lead') else ''}</div>
@@ -71,7 +76,7 @@ document.fonts.ready.then(()=>{{
  const body=`M${{x0+R}} ${{y0}}H${{x1-R}}A${{R}} ${{R}} 0 0 1 ${{x1}} ${{y0+R}}V${{y1-N}}A${{N}} ${{N}} 0 0 0 ${{x1-N}} ${{y1}}H${{x0+N}}A${{N}} ${{N}} 0 0 0 ${{x0}} ${{y1-N}}V${{y0+R}}A${{R}} ${{R}} 0 0 1 ${{x0+R}} ${{y0}}Z`;
  const stub=`M${{x0+N}} ${{y1}}H${{x1-N}}A${{N}} ${{N}} 0 0 0 ${{x1}} ${{y1+N}}V${{y2-R}}A${{R}} ${{R}} 0 0 1 ${{x1-R}} ${{y2}}H${{x0+R}}A${{R}} ${{R}} 0 0 1 ${{x0}} ${{y2-R}}V${{y1+N}}A${{N}} ${{N}} 0 0 0 ${{x0+N}} ${{y1}}Z`;
  const a=x0+N,b=x1-N,n=Math.floor((b-a-st)/st),off=(b-a-(n-1)*st)/2; let c=''; for(let i=0;i<n;i++)c+=`<circle cx="${{a+off+i*st}}" cy="${{y1}}" r="${{hr}}"/>`;
- document.getElementById('bg').innerHTML=`<path d="${{body}}" fill="#1b1e1b"/><path d="${{stub}}" fill="#6ef08a"/><g fill="#0e0f0e">${{c}}</g>`;
+ document.getElementById('bg').innerHTML=`<path d="${{body}}" fill="{C['body']}"/><path d="${{stub}}" fill="#6ef08a"/><g fill="{C['bg']}">${{c}}</g>`;
  document.body.dataset.ok=1;
 }});
 </script>"""

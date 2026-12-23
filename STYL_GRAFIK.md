@@ -9,7 +9,7 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
 | Typ posta | Szablon | Zatwierdzony przykład |
 | --- | --- | --- |
 | Mem (pon, czw, pt) | `templates/pose_memes_v9.py` (nowa funkcja na każdy mem) | `media/2026-12-07/pon-mem-v9b.png`, `czw-mem-v9.png`, `pt-mem-v9.png` |
-| Oferta tygodnia | `templates/oferta_template.py --url <adres oferty>` (kod w `templates/oferta/`) | `media/2026-12-21/wzor-oferta-klawisze_*.png`, `wzor-oferta-bilet_*.png` |
+| Oferta tygodnia | `templates/oferta_template.py --url <adres oferty>` (kod w `templates/oferta/`) | `media/2026-12-21/wzor-oferta-{klawisze,bilet}-{jasny,ciemny}_*.png` – zatwierdzone 23.12.2026 |
 | Pytanie (czw 10:00) | `templates/plansza_template.py` | `media/2026-12-07/czw-pytanie.png` |
 
 **NIE używać do memów:** `meme_v2.py` (tryb „ui”, granatowy gradient + biała karta UI + maskotka wklejona z `assets/`),
@@ -97,14 +97,17 @@ Wzorzec: `templates/pose_memes_v10_test.py`, zatwierdzony przykład `media/2026-
 
 ## Oferta i pytanie
 
-- Oferta (od 23.12.2026): `python3 templates/oferta_template.py --url https://workplays.it/offer/<slug> --out media/<data>/wt-oferta.png`
-  Zapisuje `_4x5`, `_1x1`, `_9x16`. Render trwa ok. 3 min (3D), więc daj limit czasu 10 min.
+- Oferta (zatwierdzone przez Bartka 23.12.2026: „super, korzystaj z tych szablonów”): dwa szablony, każdy jasny i ciemny, na zmianę.
+  `python3 templates/oferta_template.py --url https://workplays.it/offer/<slug> --data <dzień publikacji> --lead "…" --niche "…" --out media/<data>/wt-oferta.png`
+  Zapisuje `_4x5` (FB, IG), `_1x1` (LinkedIn), `_9x16` (TikTok). Render trwa do 3 min (3D), daj limit czasu 10 min.
+  - **Rotacja jest automatyczna** (co tydzień następna wersja, liczona z `--data`): klawisze jasne (tydzień 28.12) → bilet ciemny
+    (4.01) → klawisze ciemne (11.01) → bilet jasny (18.01) → od nowa. Ręcznie: `--styl klawisze|bilet --motyw jasny|ciemny`.
+  - Klawisze: pomysł z nowego logo, które jest klawiszem. Widełki na klawiszach 3D, spacja = „Aplikuj na workplays.it”.
+    Bilet: karta z perforacją i zielonym kuponem z widełkami, ikony z sekcji „Warunki” na stronie.
   - Dane (stanowisko, firma, logo, miasto, tryb, umowa, wymiar, widełki, termin) pobierają się same ze strony oferty.
-    Nic nie dopisuj ręcznie. Oferta musi mieć widełki. `--title` tylko do skrócenia nazwy (np. bez „(Fixed-Term Contract)”).
-  - `--styl klawisze` (domyślny): pomysł z nowego logo, które jest klawiszem. Widełki na klawiszach 3D, spacja = „Aplikuj”.
-  - `--styl bilet`: dopracowana karta-bilet z perforacją i zielonym kuponem z widełkami. Przyjmuje `--lead` (jedno zdanie,
-    co się robi, z treści oferty) i `--niche` (czym jest firma, 3–5 słów, z treści oferty).
-  - Bartek 23.12 dostał obie wersje do wyboru; jeśli nie wybrał, zostają klawisze. Obejrzyj każdy format przed wysłaniem.
+    Nic nie dopisuj. Oferta musi mieć widełki. `--title` tylko do skrócenia nazwy (np. bez „(Fixed-Term Contract)”).
+  - `--lead` (jedno zdanie, co się robi) i `--niche` (czym jest firma, 3–5 słów) widać tylko na bilecie; podawaj zawsze,
+    wyłącznie z treści oferty. Obejrzyj każdy format przed wysłaniem.
   - Odrzucone przez Bartka jako „za bardzo Claude”: jasna karta z pastelowymi tagami i pigułkami oraz granatowa karta
     z poświatą i gradientowym paskiem (`--variant a|b|c`). Bez gradientów, poświat, rzędów pigułek, etykiet mono i „Nº”.
 - Pytanie: plansza bez maskotki (`plansza_template.py`), za każdym razem inne tło/akcent (7.12: bordo [58,22,38] + łosoś [255,154,120]; 14.12: butelkowa zieleń + róż; 17.12: granat + żółty; 24.12: ciemny morski [14,58,66] + brzoskwinia [255,190,140]).
