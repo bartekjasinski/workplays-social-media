@@ -9,7 +9,7 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
 | Typ posta | Szablon | Zatwierdzony przykład |
 | --- | --- | --- |
 | Mem (pon, czw, pt) | `templates/pose_memes_v9.py` (nowa funkcja na każdy mem) | `media/2026-12-07/pon-mem-v9b.png`, `czw-mem-v9.png`, `pt-mem-v9.png` |
-| Oferta tygodnia | `templates/oferta_template.py --all-formats` | `media/2026-12-07/wt-oferta_4x5.png` (+ `_1x1`, `_9x16`) |
+| Oferta tygodnia | `templates/oferta_template.py --all-formats` (domyślny wariant „e”, `oferta_portal.py`) | `media/2026-12-21/wzor-oferta-e_4x5.png` (+ `_1x1`, `_9x16`) – od 23.12.2026 |
 | Pytanie (czw 10:00) | `templates/plansza_template.py` | `media/2026-12-07/czw-pytanie.png` |
 
 **NIE używać do memów:** `meme_v2.py` (tryb „ui”, granatowy gradient + biała karta UI + maskotka wklejona z `assets/`),
@@ -85,9 +85,27 @@ Wzorzec: `templates/pose_memes_v10_test.py`, zatwierdzony przykład `media/2026-
   Następny: np. jasne tło / terminal / karta questu RPG / tablica kanban – byle nie powtórzyć.
 - Maskotka OmniHuman: crop 960:820 (dłonie pojawiają się niżej), sprawdzić kafelki dołu kadru.
 
+## Nowe logo i identyfikacja workplays.it (Bartek 23.12.2026)
+
+- Zawsze nowe logo ze strony: `templates/logo_wp_on_dark.png` (biały napis, na ciemne tło),
+  `templates/logo_wp_on_light.png` (czarny napis, na jasne tło), źródło `templates/logo_workplays_2026.svg`.
+  `templates/logo_alpha.png` = nowe logo na ciemne tło (stare zostało jako `logo_alpha_2025.png`, nie używać).
+- Kolory strony: tło jasne #f4f5f2, ciemne #0e0f0e / #101110, akcent miętowy #6ef08a, tekst pomocniczy #6a7067,
+  badge widełek: tło #dcf5e0, tekst #105c26.
+- Fonty strony: Familjen Grotesk (`templates/fonts/FamiljenGrotesk-VF.ttf`, waga 400–700), JetBrains Mono
+  (etykiety), Anton (krój plakatowy). Do nowych szablonów używaj ich zamiast Poppins.
+
 ## Oferta i pytanie
 
-- Oferta: wariant „karta-bilet” z `oferta_template.py`, dane tylko z JSON-LD strony oferty (bez zmyślania). Bartek zaakceptował 7.12.
+- Oferta (od 23.12.2026): oprawa „nowy workplays.it” – `oferta_template.py --all-formats` (wariant „e” jest domyślny,
+  kod w `oferta_portal.py`). Jasne tło, czarny pasek z nowym logo i „OFERTA TYGODNIA · Nº tydzień”, karta jak na liście
+  ofert: kafel z logo firmy, tytuł, „Firma · Miasto · Tryb”, tagi (czarny „Polecane”, szare, pomarańczowa kategoria),
+  zielony badge widełek, przycisk „Aplikuj na workplays.it”, „N dni do końca”. Każdy format składany osobno.
+  JSON: jak dotąd + `logo_url` (= `hiringOrganization.logo` z JSON-LD; pobierane przez proxy obrazów workplays.it,
+  bo domena DigitalOcean jest zablokowana), `mode` (Stacjonarna/Hybrydowa/Zdalna – tak jak na liście ofert),
+  `category` (kategoria z listy ofert, np. Marketing), `valid_through` (z JSON-LD), `post_date` (dzień publikacji
+  posta, RRRR-MM-DD), `project`. `tags` tylko z treści oferty, `level` tylko gdy oferta go podaje. Nic nie zmyślaj.
+  Wzór: `media/2026-12-21/wzor-oferta-e_*.png` (+ `wzor-oferta-e.json`). Stara „karta-bilet” (wariant b) – nie używać.
 - Pytanie: plansza bez maskotki (`plansza_template.py`), za każdym razem inne tło/akcent (7.12: bordo [58,22,38] + łosoś [255,154,120]; 14.12: butelkowa zieleń + róż; 17.12: granat + żółty; 24.12: ciemny morski [14,58,66] + brzoskwinia [255,190,140]).
 
 ## Kolory i palety

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """WorkPlays – szablon grafiki „Oferta tygodnia” (1080x1350, 4:5).
 
-Domyślny (zatwierdzony) wariant: b – karta-bilet z akcentami bursztyn/koral/fiolet.
-Warianty a i c zostały jako alternatywy.
+Domyślny wariant od 23.12.2026: e – oprawa nowego workplays.it (oferta_portal.py, nowe logo,
+Familjen Grotesk, karta jak na liście ofert, natywne 4:5 / 1:1 / 9:16). Pola JSON dodatkowe:
+logo_url (hiringOrganization.logo z JSON-LD), mode, category, valid_through, post_date, project.
+Stare warianty: b – karta-bilet (do 22.12.2026), a, c – alternatywy.
 
 Użycie:
     python3 oferta_template.py --json oferta.json --out plik.png [--all-formats] [--variant a|b|c]
@@ -422,7 +424,13 @@ def render_c(o):
     return img
 
 
-RENDERERS = {"a": render_a, "b": render_b, "c": render_c}
+def render_e(o, H=1350):
+    """Oprawa nowego workplays.it (od 23.12.2026) – patrz oferta_portal.py."""
+    import oferta_portal
+    return oferta_portal.render(o, H, oferta_portal.fetch_logo(o.get("logo_url")))
+
+
+RENDERERS = {"a": render_a, "b": render_b, "c": render_c, "e": render_e}
 
 SAMPLE = {
     "title": "Texture Artist",
@@ -454,12 +462,20 @@ def export_formats(img, base):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", default="b", choices=list(RENDERERS))
+    ap.add_argument("--variant", default="e", choices=list(RENDERERS))
     ap.add_argument("--out", default="oferta.png")
     ap.add_argument("--json")
     ap.add_argument("--all-formats", action="store_true")
     a = ap.parse_args()
     data = SAMPLE if not a.json else json.load(open(a.json, encoding="utf-8"))
+    if a.variant == "e":
+        sys.path.insert(0, HERE)
+        import oferta_portal
+        logo = oferta_portal.fetch_logo(data.get("logo_url"))
+        oferta_portal.render(data, 1350, logo).convert("RGB").save(a.out, optimize=True)
+        if a.all_formats:
+            oferta_portal.export_all(data, os.path.splitext(a.out)[0])
+        print("ok", a.out); sys.exit(0)
     img = RENDERERS[a.variant](data)
     img.convert("RGB").save(a.out, optimize=True)
     if a.all_formats:

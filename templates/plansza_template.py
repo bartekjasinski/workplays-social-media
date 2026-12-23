@@ -65,7 +65,7 @@ def render(o):
 
     # logo (bez podpisu), lewy górny róg
     logo = Image.open(LOGO).convert("RGBA")
-    lw = 230
+    lw = 270
     logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
     img.alpha_composite(logo, (M, 90))
 
