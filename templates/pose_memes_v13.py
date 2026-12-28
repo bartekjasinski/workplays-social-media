@@ -28,8 +28,8 @@ def arrow_r(d, x, y, L, col, w=8):
     d.line([(x + L - 16, y - 16), (x + L, y), (x + L - 16, y + 16)], fill=col, width=w)
 
 
-def surface(orig, alpha, size, draw, thr=238, inset=0.0, wthr=215, box=None):
-    q = quad_of(orig, thr=thr, box=box)
+def surface(orig, alpha, size, draw, thr=238, inset=0.0, wthr=215, box=None, q=None):
+    q = q or quad_of(orig, thr=thr, box=box)
     c = Image.new("RGBA", size, (255, 255, 255, 255))
     draw(ImageDraw.Draw(c), *size)
     return put_on_surface(Image.open(alpha).convert("RGBA"), orig, q, c, inset=inset, thr=wthr)
@@ -61,16 +61,16 @@ def pon(orig, alpha, out):
 
     def tick(c, w, h):
         c.rectangle((0, 0, w, h), fill=(255, 250, 232))
-        c.rectangle((0, 0, w, 70), fill=(214, 60, 50))
-        center(c, w, 10, "BILET MIESIĘCZNY", pop(40, "Bold"), (255, 255, 255))
+        c.rectangle((0, 0, w, 78), fill=(214, 60, 50))
+        center(c, w, 14, "BILET MIESIĘCZNY", pop(40, "Bold"), (255, 255, 255))
         f = pop(74, "Bold"); a, b = "DOM", "BIURO"
         tot = tw(c, a, f) + tw(c, b, f) + 130; x = (w - tot) // 2
-        c.text((x, 76), a, font=f, fill=(24, 40, 54)); x += tw(c, a, f) + 25
-        arrow_r(c, x, 132, 80, (214, 60, 50), 11)
-        c.text((x + 105, 76), b, font=f, fill=(24, 40, 54))
-        center(c, w, 180, "ważny 3 dni w tygodniu", pop(38, "SemiBold"), (90, 100, 110))
-    fig = surface(orig, alpha, (700, 250), tick)
-    place(img, fig, 690, 320, 1134, shadow=(0, 50, 60, 130))
+        c.text((x, 98), a, font=f, fill=(24, 40, 54)); x += tw(c, a, f) + 25
+        arrow_r(c, x, 154, 80, (214, 60, 50), 11)
+        c.text((x + 105, 98), b, font=f, fill=(24, 40, 54))
+        center(c, w, 218, "ważny 3 dni w tygodniu", pop(38, "SemiBold"), (90, 100, 110))
+    fig = surface(orig, alpha, (700, 300), tick, thr=222, wthr=214)
+    place(img, fig, 700, 330, 1136, shadow=(0, 50, 60, 130))
     # ogłoszenie
     bx = (650, 500, 1030, 850)
     card(img, bx, (255, 255, 255, 255), r=24)
@@ -150,10 +150,10 @@ def pt(orig, alpha, out):
     def lab(c, w, h):
         c.rectangle((0, 0, w, h), fill=(255, 255, 250))
         c.rectangle((10, 10, w - 10, h - 10), outline=(200, 60, 40), width=5)
-        for t, y, s in [("PROJEKTY", 34, 66), ("NIEDOKOŃCZONE", 118, 66), ("2019–2026", 214, 60)]:
+        for t, y, s in [("PROJEKTY", 44, 66), ("NIEDOKOŃCZONE", 134, 66), ("2019–2026", 236, 60)]:
             f = fit_lines(c, [t], w - 90, s); center(c, w, y, t, f, (200, 60, 40) if y > 200 else (40, 40, 50))
-    fig = surface(orig, alpha, (460, 320), lab, thr=222, wthr=205, box=(760, 440, 950, 625))
-    place(img, fig, 800, 690, 1296, shadow=(20, 50, 10, 130))
+    fig = surface(orig, alpha, (460, 350), lab, wthr=200, q=[(1446, 1096), (1681, 1080), (1688, 1244), (1455, 1269)])
+    place(img, fig, 805, 700, 1306, shadow=(20, 50, 10, 130))
     # podpis – lewa kolumna
     y = text_block(img, "1 stycznia. Mam nowy pomysł na grę!", 60, 70, 470, DK, 68, lines=5)
     # okno folderu
@@ -173,7 +173,7 @@ def pt(orig, alpha, out):
             d.rounded_rectangle((596, y + 46, 596 + max(14, int(406 * p / 100)), y + 58), radius=6, fill=(96, 176, 70))
         y += 79
     d.rounded_rectangle((582, 376, 1018, 450), radius=12, outline=(200, 60, 40), width=5)
-    hand_arrow(d, (470, 540), (566, 420), (200, 60, 40), 9, bend=-36)
+    hand_arrow(d, (512, 566), (566, 418), (200, 60, 40), 9, bend=-34)
     pill(img, (60, 1262), "workplays.it", DK, (232, 248, 150), 26)
     img.convert("RGB").save(out)
 

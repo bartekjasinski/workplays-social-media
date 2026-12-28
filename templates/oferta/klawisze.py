@@ -15,6 +15,9 @@ FMT = {"_4x5": dict(H=1350, hd=60, top=186, cy=968, kw=980, title=132, tile=108,
        "_1x1": dict(H=1080, hd=46, top=132, cy=716, kw=970, title=104, tile=88, fact=34, one=80),
        "_9x16": dict(H=1920, hd=170, top=330, cy=1270, kw=970, title=138, tile=124, fact=39)}
 
+# postać stojąca na klawiszu „–” (opcja --postac): h = wysokość, cx = środek, dol = stopy (px)
+POSTAC = {"_4x5": dict(h=525, cx=924, dol=768), "_1x1": dict(h=404, cx=925, dol=512, title=92), "_9x16": dict(h=525, cx=924, dol=1068)}
+
 JS = r"""
 async function klawisze(cfg){
  await document.fonts.load('700 100px F'); await document.fonts.ready;
@@ -98,7 +101,9 @@ def uklad(o, C):
     return ks
 
 
-def strona(o, L):
+def strona(o, L, suf=""):
+    ps = POSTAC[suf] if o.get("postac") else None
+    if ps: L = dict(L, title=ps.get("title", L["title"]), one=0)
     C = MOTYW[o.get("motyw", "jasny")]
     e = lambda s: html.escape(str(s))
     tryb = {"Hybrydowa": "hybrydowo", "Zdalna": "zdalnie", "Stacjonarna": "stacjonarnie"}.get(o["mode"], o["mode"])
@@ -106,6 +111,12 @@ def strona(o, L):
     f2 = ", ".join(x for x in [o["contract"], (o["dimension"] or "").lower() or None] if x)
     f2 = f2[:1].upper() + f2[1:]
     cfg = dict(H=L["H"], keys=uklad(o, C), floor=C["floor"], el=69, cy=L["cy"], kw=L["kw"], N=int(os.environ.get("N", 220)), key=[-.62, 1, .30], ik=C["ik"], **{"is": C["isk"]})
+    img = ""
+    if ps:
+        from PIL import Image
+        iw, ih = Image.open(o["postac"]).size; pw = ps["h"] * iw / ih
+        img = (f'<div style="position:absolute;left:{ps["cx"]-pw*.24+10:.0f}px;top:{ps["dol"]-14}px;width:{pw*.5:.0f}px;height:22px;border-radius:50%;background:rgba(20,30,20,.42);filter:blur(8px)"></div>'
+               f'<img style="position:absolute;left:{ps["cx"]-pw/2:.0f}px;top:{ps["dol"]-ps["h"]}px;height:{ps["h"]}px" src="data:image/png;base64,{b64(o["postac"])}">')
     logo = f'<img class=co src="{o["logo"]}">' if o["logo"] else ""
     return f"""<!doctype html><meta charset=utf-8><style>
 @font-face{{font-family:F;src:url(data:font/ttf;base64,{b64(T+'/fonts/FamiljenGrotesk-VF.ttf')});font-weight:400 700}}
@@ -117,7 +128,7 @@ h1{{font-size:{L['title']}px;line-height:.93;font-weight:700;letter-spacing:-.04
 .co{{width:{L['tile']}px;height:{L['tile']}px;border-radius:{int(L['tile']*.19)}px;background:#fff;object-fit:contain}}
 </style><body><canvas id=k></canvas>
 <header><img src="data:image/png;base64,{b64(T+'/'+C['logo'])}">Oferta tygodnia</header>
-<div class=m><h1>{e(o['title'])}</h1><div class=r>{logo}<div><b>{e(o['company'])}</b>, {e(fakty)}<span>{e(f2)}{', oferta do ' + e(o['until']) if o['until'] else ''}</span></div></div></div>
+<div class=m><h1>{e(o['title'])}</h1><div class=r>{logo}<div><b>{e(o['company'])}</b>{'<br>' if ps else ', '}{e(fakty)}<span>{e(f2)}{', oferta do ' + e(o['until']) if o['until'] else ''}</span></div></div></div>{img}
 <script>{open(HERE+'/three-0.160.0.min.js').read()}</script><script>{JS}
 const h=document.querySelector('h1');document.fonts.ready.then(()=>{{let s={L['title']};const one={L.get('one',0)};if(one){{h.style.whiteSpace='nowrap';while(h.scrollWidth>h.clientWidth+2&&s>one)h.style.fontSize=(s-=1)+'px';if(h.scrollWidth>h.clientWidth+2){{h.style.whiteSpace='';s={L['title']-14};h.style.fontSize=s+'px';document.querySelector('.r').style.marginTop='20px'}}}}while((h.scrollWidth>h.clientWidth+2||h.offsetHeight>s*2)&&s>56)h.style.fontSize=(s-=2)+'px';klawisze({json.dumps(cfg)}).catch(e=>{{document.body.dataset.ok='err '+e}})}});</script>"""
 
@@ -128,7 +139,7 @@ def renderuj(o, base, only=None):
         for suf, L in FMT.items():
             if only and suf not in only: continue
             pg = b.new_page(viewport=dict(width=1080, height=L["H"])); pg.on("console", lambda m: print("[js]", m.text[:200]) if m.type == "error" else None)
-            pg.set_content(strona(o, L)); pg.wait_for_selector("body[data-ok]", timeout=560000)
+            pg.set_content(strona(o, L, suf)); pg.wait_for_selector("body[data-ok]", timeout=560000)
             ok = pg.evaluate("document.body.dataset.ok")
             if ok != "1": raise SystemExit(ok)
             pg.screenshot(path=base + suf + ".png"); pg.close()

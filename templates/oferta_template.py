@@ -459,7 +459,7 @@ if __name__ == "__main__":
     ap.add_argument("--styl", choices=["klawisze", "bilet"], help="domyślnie z rotacji")
     ap.add_argument("--motyw", choices=["jasny", "ciemny"], help="domyślnie z rotacji")
     ap.add_argument("--data", help="dzień publikacji RRRR-MM-DD (do rotacji), domyślnie dziś")
-    ap.add_argument("--title"); ap.add_argument("--lead"); ap.add_argument("--niche")
+    ap.add_argument("--title"); ap.add_argument("--lead"); ap.add_argument("--niche"); ap.add_argument("--postac", help="PNG z przezroczystością: postać stojąca na klawiszu (styl klawisze)")
     ap.add_argument("--variant", choices=list(RENDERERS), help="stare, wycofane oprawy PIL")
     ap.add_argument("--out", default="oferta.png")
     ap.add_argument("--json")
@@ -468,7 +468,7 @@ if __name__ == "__main__":
     if a.url:  # aktualne oprawy (HTML/3D, trzy formaty): templates/oferta/
         sys.path.insert(0, os.path.join(HERE, "oferta"))
         import importlib; from dane import pobierz
-        o = pobierz(a.url); o.update({k: v for k, v in dict(title=a.title, lead=a.lead, niche=a.niche).items() if v})
+        o = pobierz(a.url); o.update({k: v for k, v in dict(title=a.title, lead=a.lead, niche=a.niche, postac=a.postac).items() if v})
         if not (o["smin"] and o["smax"]):
             sys.exit("Oferta nie ma widełek w JSON-LD – wybierz inną.")
         import datetime  # rotacja co tydzień: 4 wersje po kolei, liczone od poniedziałku 28.12.2026

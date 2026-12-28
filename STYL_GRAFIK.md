@@ -41,9 +41,9 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
    miecz + CV, kubek kawy, kartka, laptop, clipboard z formularzem, złota rama obrazu,
    tabliczka na kiju + czapka Mikołaja, prezent z dużą etykietą, brzydki sweter świąteczny (21.12, `pose_memes_v11.py`,
    odrzucone przez Bartka jako za ostre), pudełko z grą, konsola przenośna, tablet graficzny + choinka (22.12, `pose_memes_v12.py`),
-   bilet miesięczny + plecak, dyskietka, karton z etykietą (28.12, `pose_memes_v13.py`).
+   bilet miesięczny + plecak, dyskietka, karton z etykietą, klaps filmowy (28.12, `pose_memes_v13.py`).
    Postacie użyte w danym tygodniu też rotuj (7.12: programista_poza_mocy, programista_customizator, programista_lotrzyk;
-   30.11: npc1, programista_mysliciel, npc_weronika; 21.12: npc1, npc_weronika, boss_thinking; 28.12: programista_poza_mocy, programista_lotrzyk, programista_customizator).
+   30.11: npc1, programista_mysliciel, npc_weronika; 21.12: npc1, npc_weronika, boss_thinking; 28.12: programista_mysliciel, programista_lotrzyk, programista_customizator, npc_weronika na ofercie).
 4. **Treść na rekwizycie** (ekran, kartka, rama) dokłada skrypt: `quad_of()` znajduje białą powierzchnię,
    `put_on_surface()` nakleja treść z perspektywą (dłonie zostają na wierzchu). Generator nie pisze tekstu.
 5. **Postać bez wycinania**: zostaje na swoim jasnoszarym tle i jest wtapiana miękką maską (`photo()` z `pose_memes_v7.py`).
@@ -76,6 +76,16 @@ Wzorzec: `templates/pose_memes_v10_test.py`, zatwierdzony przykład `media/2026-
    Postać wklejana z alfą (bez `photo()` i bez szarego prostokąta), pod stopami miękki cień.
 3. Treść na rekwizyt nadal przez `quad_of(oryginał)` + `put_on_surface(alpha_png, oryginał, ...)`.
 4. Kontrola krawędzi w zbliżeniu (włosy, dłonie, rekwizyt): bez szarej obwódki.
+
+## OBOWIĄZUJE od 28.12.2026: głowa postaci 1:1 z oryginału (uwaga Bartka: „trochę nie przypominają moich postaci”)
+
+Generator przy opisie „new pose” rysuje twarz od nowa i gubi podobieństwo. Dlatego:
+1. Referencja = oryginał z `assets/`, którego MINA pasuje do żartu (np. grymas: programista_mysliciel). Miny nie zmieniamy.
+2. Prompt zaczyna się od „Edit this image. Keep the character's head EXACTLY as it is, pixel-faithful… Do not redraw or restyle
+   the face, do not add outlines, do not change the expression. Only change the arms and what he holds…”, rekwizyt w całości poniżej brody.
+3. Po birefnet: `templates/glowa_oryginal.py` wkleja prawdziwą głowę z `assets/` na nową pozę (wynik `*g.png`, `*g_alpha.png`).
+4. Kontrola: nowa grafika obok oryginału. Wzorce: `media/2026-12-28/pon-mem-v2.png`, `pt-mem-v2.png`.
+5. Oferta „klawisze” może mieć postać stojącą na klawiszu: `oferta_template.py … --postac <plik_alpha.png>` (przykład `wt-oferta-v2_*`).
 
 ## Filmiki (zasady Bartka 7.12.2026)
 
