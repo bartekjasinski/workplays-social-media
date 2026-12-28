@@ -40,9 +40,10 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
 3. **Rekwizyt niesie żart** i jest za każdym razem inny. Już użyte (nie powtarzać): telefon (11-23, 11-30), zwój wymagań,
    miecz + CV, kubek kawy, kartka, laptop, clipboard z formularzem, złota rama obrazu,
    tabliczka na kiju + czapka Mikołaja, prezent z dużą etykietą, brzydki sweter świąteczny (21.12, `pose_memes_v11.py`,
-   odrzucone przez Bartka jako za ostre), pudełko z grą, konsola przenośna, tablet graficzny + choinka (22.12, `pose_memes_v12.py`).
+   odrzucone przez Bartka jako za ostre), pudełko z grą, konsola przenośna, tablet graficzny + choinka (22.12, `pose_memes_v12.py`),
+   bilet miesięczny + plecak, dyskietka, karton z etykietą (28.12, `pose_memes_v13.py`).
    Postacie użyte w danym tygodniu też rotuj (7.12: programista_poza_mocy, programista_customizator, programista_lotrzyk;
-   30.11: npc1, programista_mysliciel, npc_weronika; 21.12: npc1, npc_weronika, boss_thinking).
+   30.11: npc1, programista_mysliciel, npc_weronika; 21.12: npc1, npc_weronika, boss_thinking; 28.12: programista_poza_mocy, programista_lotrzyk, programista_customizator).
 4. **Treść na rekwizycie** (ekran, kartka, rama) dokłada skrypt: `quad_of()` znajduje białą powierzchnię,
    `put_on_surface()` nakleja treść z perspektywą (dłonie zostają na wierzchu). Generator nie pisze tekstu.
 5. **Postać bez wycinania**: zostaje na swoim jasnoszarym tle i jest wtapiana miękką maską (`photo()` z `pose_memes_v7.py`).
@@ -53,7 +54,9 @@ Bartek wprost tego nie chce („znów zrobiłeś identyczne jak poprzednie”).
    - pt: „galeria”: lampa, snop światła na postać, morska ściana w pasy, muzealna tabliczka z opisem „dzieła”.
    Wcześniej (30.11, v8): koral u góry + dymki rozmowy; niebieski blueprint; zielony z dymkami.
    21.12 (v11, święta): lodowy błękit + śnieg, karta „Lista Mikołaja” z przekreśleniem; żurawina + złote konfetti, „lupa”
-   (karta z powiększeniem etykiety); piernik/karmel + krzyżyki swetra, dymek „Ciocia” u góry, strzałka. Nie powtarzaj tych układów.
+   (karta z powiększeniem etykiety); piernik/karmel + krzyżyki swetra, dymek „Ciocia” u góry, strzałka.
+   28.12 (v13): turkus + tory, tablica odjazdów u góry, podpis na dole; fuksja + konfetti, szeroka karta patch notes, postać na dole;
+   limonka + plusy, podpis w lewej kolumnie, okno folderu z paskami postępu. Nie powtarzaj tych układów.
 7. **Zaznaczenia** (uwaga Bartka 7.12): elipsa NIE zawsze. Używaj jej rzadko i tylko gdy tekst/obiekt w całości
    mieści się w niej z zapasem. Częściej: podkreślenie markerem (`marker_underline()` w v9), strzałka, ramka, przekreślenie.
    Zmieniaj formę między memami.
@@ -110,7 +113,7 @@ Wzorzec: `templates/pose_memes_v10_test.py`, zatwierdzony przykład `media/2026-
     wyłącznie z treści oferty. Obejrzyj każdy format przed wysłaniem.
   - Odrzucone przez Bartka jako „za bardzo Claude”: jasna karta z pastelowymi tagami i pigułkami oraz granatowa karta
     z poświatą i gradientowym paskiem (`--variant a|b|c`). Bez gradientów, poświat, rzędów pigułek, etykiet mono i „Nº”.
-- Pytanie: plansza bez maskotki (`plansza_template.py`), za każdym razem inne tło/akcent (7.12: bordo [58,22,38] + łosoś [255,154,120]; 14.12: butelkowa zieleń + róż; 17.12: granat + żółty; 24.12: ciemny morski [14,58,66] + brzoskwinia [255,190,140]).
+- Pytanie: plansza bez maskotki (`plansza_template.py`), za każdym razem inne tło/akcent (7.12: bordo [58,22,38] + łosoś [255,154,120]; 14.12: butelkowa zieleń + róż; 17.12: granat + żółty; 24.12: ciemny morski [14,58,66] + brzoskwinia [255,190,140]; 31.12: czekoladowy brąz [62,40,28] + jasny turkus [130,224,214]).
 
 ## Kolory i palety
 
